@@ -1,0 +1,450 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #111;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    user-select: none;
+}
+
+#game {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(#55c9ff 0%, #9ee8ff 65%, #79d84b 65%);
+}
+
+.cloud {
+    position: absolute;
+    width: 100px;
+    height: 35px;
+    background: white;
+    border-radius: 50px;
+    opacity: .9;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 45px;
+    height: 45px;
+    left: 20px;
+    top: -20px;
+}
+
+.cloud::after {
+    width: 55px;
+    height: 55px;
+    right: 15px;
+    top: -28px;
+}
+
+.c1 { top: 80px; left: 10%;}
+.c2 { top: 160px; left: 30%;}
+.c3 { top: 80px; left: 50%;}
+.c4 { top: 160px; left: 60%;}
+.c5 { top: 80px; left: 80%;}
+
+#hud {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 2px 2px #000;
+    pointer-events: none;
+}
+
+#menu {
+    position: absolute;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0,0,0,.72);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+#menu h1 {
+    font-size: clamp(35px, 7vw, 75px);
+    margin: 0 0 10px;
+    color: #ffdf00;
+    text-shadow: 5px 5px #d71919;
+}
+
+#menu p {
+    font-size: 20px;
+}
+
+.character-buttons {
+    display: flex;
+    gap: 25px;
+    margin: 20px;
+}
+
+.character-btn {
+    width: 150px;
+    padding: 15px;
+    border: 4px solid white;
+    border-radius: 15px;
+    background: #333;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.character-btn:hover {
+    transform: scale(1.08);
+    background: #555;
+}
+
+.mario-preview {
+    width: 45px;
+    height: 55px;
+    margin: auto auto 10px;
+    background: #e52521;
+    border-radius: 12px 12px 8px 8px;
+    position: relative;
+}
+
+.luigi-preview {
+    width: 45px;
+    height: 55px;
+    margin: auto auto 10px;
+    background: #16a83a;
+    border-radius: 12px 12px 8px 8px;
+    position: relative;
+}
+.bowser-preview {
+    width: 45px;
+    height: 55px;
+    margin: auto auto 10px;
+    background: #d3c019;
+    border-radius: 12px 12px 8px 8px;
+    position: relative;
+}
+
+#startButton,
+#restartButton {
+    padding: 14px 30px;
+    border: 0;
+    border-radius: 10px;
+    background: #ffcf00;
+    color: #111;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#startButton:hover,
+#restartButton:hover {
+    background: #fff000;
+    transform: scale(1.05);
+}
+
+#world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5000px;
+    height: 100%;
+}
+
+#ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 5000px;
+    height: 100px;
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #48a932 0,
+            #48a932 20px,
+            #3c942c 20px,
+            #3c942c 40px
+        );
+    border-top: 8px solid #22751c;
+}
+
+.platform {
+    position: absolute;
+    height: 25px;
+    background: #b86b29;
+    border: 4px solid #7a3f18;
+    border-radius: 5px;
+}
+
+.block {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    background: #e5a32b;
+    border: 4px solid #9b5d13;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+}
+
+.pipe {
+    position: absolute;
+    background: #16a83a;
+    border: 5px solid #087528;
+    border-radius: 8px 8px 0 0;
+}
+
+.pipe::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: -10px;
+    width: calc(100% + 20px);
+    height: 20px;
+    background: #19bd42;
+    border: 5px solid #087528;
+    border-radius: 7px;
+}
+
+#player {
+    position: absolute;
+    width: 42px;
+    height: 58px;
+    z-index: 100;
+    transition: transform .05s linear;
+}
+
+.head {
+    position: absolute;
+    width: 35px;
+    height: 32px;
+    left: 4px;
+    top: 0;
+    background: #ffc49b;
+    border-radius: 50%;
+}
+
+.hair {
+    position: absolute;
+    left: 1px;
+    top: 3px;
+    width: 40px;
+    height: 13px;
+    background: #5b2b16;
+    border-radius: 15px 15px 5px 5px;
+    z-index: 2;
+}
+
+.hat {
+    position: absolute;
+    left: 0;
+    top: -4px;
+    width: 42px;
+    height: 15px;
+    border-radius: 15px 15px 4px 4px;
+    z-index: 3;
+}
+
+.hat span {
+    position: absolute;
+    color: white;
+    font-weight: bold;
+    left: 16px;
+    top: -1px;
+    font-size: 11px;
+}
+
+.body {
+    position: absolute;
+    left: 7px;
+    top: 27px;
+    width: 29px;
+    height: 27px;
+    border-radius: 7px 7px 4px 4px;
+}
+
+.leg {
+    position: absolute;
+    width: 10px;
+    height: 12px;
+    bottom: -7px;
+    background: #4b2818;
+    border-radius: 3px;
+}
+
+.leg1 { left: 8px; }
+.leg2 { right: 8px; }
+
+.enemy {
+    position: absolute;
+    width: 45px;
+    height: 38px;
+    background: #9a531d;
+    border-radius: 50% 50% 30% 30%;
+    z-index: 90;
+    border-bottom: 7px solid #67350f;
+}
+.fenemy {
+    position: absolute;
+    width: 150px;
+    height: 100px;
+    background: #d11800;
+    border-radius: 50% 50% 30% 30%;
+    z-index: 90;
+    border-bottom: 16px solid #000000;
+}
+
+.enemy::before,
+.enemy::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: white;
+    border-radius: 50%;
+    top: 10px;
+}
+.fenemy::before,
+.fenemy::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 90%;
+    top: 40px;
+}
+
+.enemy::before { left: 8px; }
+.enemy::after { right: 8px; }
+.fenemy::before { left: 18px; } 
+.fenemy::after { right: 18px; } 
+
+
+.enemy.dead {
+    transform: scaleY(.25);
+}
+.fenemy.dead {
+    transform: scaleY(.25);
+}
+
+.scoin {
+    position: absolute;
+    width: 28px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ffa600;
+    border: 4px solid #ff0000;
+    box-shadow: inset 5px 0 rgba(255,255,255,.35);
+    z-index: 70;
+    animation: coinSpin .7s infinite alternate;
+}
+
+.coin {
+    position: absolute;
+    width: 28px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ffd21a;
+    border: 4px solid #e69d00;
+    box-shadow: inset 5px 0 rgba(255,255,255,.35);
+    z-index: 70;
+    animation: coinSpin .7s infinite alternate;
+}
+
+@keyframes coinSpin {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(.45); }
+}
+
+.flag {
+    position: absolute;
+    bottom: 100px;
+    width: 10px;
+    height: 220px;
+    background: #ddd;
+}
+
+.flag::after {
+    content: "🚩";
+    position: absolute;
+    left: 5px;
+    top: 0;
+    font-size: 55px;
+}
+
+#gameOver {
+    position: absolute;
+    inset: 0;
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: rgba(0,0,0,.75);
+    color: white;
+    text-align: center;
+}
+
+#gameOver h2 {
+    font-size: 60px;
+    color: #ff3333;
+    margin: 10px;
+}
+
+#mobileControls {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    #hud {
+        font-size: 14px;
+    }
+
+    #mobileControls {
+        display: flex;
+        position: fixed;
+        bottom: 20px;
+        left: 15px;
+        right: 15px;
+        z-index: 1500;
+        justify-content: space-between;
+        pointer-events: none;
+    }
+
+    .mobile-group {
+        display: flex;
+        gap: 10px;
+    }
+
+    .mobile-btn {
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        border: 3px solid white;
+        background: rgba(0,0,0,.45);
+        color: white;
+        font-size: 25px;
+        pointer-events: auto;
+        touch-action: none;
+    }
+}

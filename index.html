@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mario & Luigi Adventure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="game">
+
+    <div id="hud">
+        <div>🪙 Coins: <span id="coinCount">0</span></div>
+        <div>❤️ Lives: <span id="lives">3</span></div>
+        <div>⭐ Score: <span id="score">0</span></div>
+    </div>
+
+    <div id="menu">
+        <h1>SUPER ADVENTURE</h1>
+        <p>Choose your character</p>
+
+        <div class="character-buttons">
+            <button class="character-btn" onclick="selectCharacter('mario')">
+                <div class="mario-preview"></div>
+                Mario
+            </button>
+
+            <button class="character-btn" onclick="selectCharacter('luigi')">
+                <div class="luigi-preview"></div>
+                Luigi
+            </button>
+            <button class="character-btn" onclick="selectCharacter('bowser')">
+                <div class="bowser-preview"></div>
+                Bowser
+            </button>
+        </div>
+
+        <button id="startButton" onclick="startGame()">START GAME</button>
+
+        <p>
+            ⬅️ ➡️ Move   ⬆️ / Space = Jump
+        </p>
+    </div>
+
+    <div id="gameOver">
+        <h2 id="gameOverTitle">GAME OVER</h2>
+        <p id="finalScore"></p>
+        <button id="restartButton" onclick="location.reload()">PLAY AGAIN</button>
+    </div>
+
+    <div id="world">
+
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="cloud c3"></div>
+        <div class="cloud c4"></div>
+        <div class="cloud c5"></div>
+
+        <div id="ground"></div>
+
+        <div class="platform" style="left:250px; bottom:470px; width:80px;"></div>
+        <div class="platform" style="left:350px; bottom:370px; width:80px;"></div>
+        <div class="platform" style="left:250px; bottom:270px; width:80px;"></div>
+        <div class="platform" style="left:450px; bottom:170px; width:180px;"></div>
+        <div class="platform" style="left:850px; bottom:250px; width:170px;"></div>
+        <div class="platform" style="left:1250px; bottom:210px; width:200px;"></div>
+        <div class="platform" style="left:1700px; bottom:280px; width:190px;"></div>
+        <div class="platform" style="left:2200px; bottom:210px; width:180px;"></div>
+        <div class="platform" style="left:2700px; bottom:300px; width:220px;"></div>
+        <div class="platform" style="left:3300px; bottom:230px; width:200px;"></div>
+
+
+        <div class="pipe" style="left:1150px; bottom:100px; width:80px; height:130px;"></div>
+        <div class="pipe" style="left:1950px; bottom:100px; width:80px; height:170px;"></div>
+        <div class="pipe" style="left:3100px; bottom:100px; width:80px; height:140px;"></div>
+
+        <div class="scoin" style="left:270px; bottom:508px;"></div>
+
+        <div class="coin" style="left:500px; bottom:260px;"></div>
+        <div class="coin" style="left:560px; bottom:260px;"></div>
+        <div class="coin" style="left:620px; bottom:260px;"></div>
+
+        <div class="coin" style="left:880px; bottom:340px;"></div>
+        <div class="coin" style="left:940px; bottom:340px;"></div>
+
+        <div class="coin" style="left:1300px; bottom:250px;"></div>
+        <div class="coin" style="left:1360px; bottom:250px;"></div>
+        <div class="coin" style="left:1420px; bottom:250px;"></div>
+
+        <div class="coin" style="left:1730px; bottom:320px;"></div>
+        <div class="coin" style="left:1790px; bottom:320px;"></div>
+
+        <div class="coin" style="left:2240px; bottom:250px;"></div>
+        <div class="coin" style="left:2300px; bottom:250px;"></div>
+
+        <div class="coin" style="left:2750px; bottom:340px;"></div>
+        <div class="coin" style="left:2810px; bottom:340px;"></div>
+        <div class="coin" style="left:2870px; bottom:340px;"></div>
+
+        <div class="fenemy" style="left:750px; bottom:100px;"></div>
+        <div class="enemy" style="left:750px; bottom:100px;"></div>
+        <div class="enemy" style="left:1450px; bottom:100px;"></div>
+        <div class="enemy" style="left:2050px; bottom:100px;"></div>
+        <div class="enemy" style="left:2500px; bottom:100px;"></div>
+        <div class="enemy" style="left:3200px; bottom:100px;"></div>
+        <div class="enemy" style="left:3500px; bottom:100px;"></div>
+
+        <div class="flag" style="left:4100px;"></div>
+
+        <div id="player">
+            <div class="hair"></div>
+            <div class="hat"><span>M</span></div>
+            <div class="head"></div>
+            <div class="body"></div>
+            <div class="leg leg1"></div>
+            <div class="leg leg2"></div>
+        </div>
+
+    </div>
+
+    <div id="mobileControls">
+        <div class="mobile-group">
+            <button class="mobile-btn" id="leftBtn">◀</button>
+            <button class="mobile-btn" id="rightBtn">▶</button>
+        </div>
+
+        <button class="mobile-btn" id="jumpBtn">⬆</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
